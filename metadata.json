@@ -1,0 +1,6 @@
+{
+  "name": "ژێرنووس — ستۆدیۆی ژێرنووسی کوردی",
+  "description": "ستۆدیۆی ژێرنووسی کوردی و باشترکردنی 4K بە زیرەکی دەستکرد — دروستکردنی خێرای ژێرنووس ٢ دەقە بە ٢ دەقە بۆ یوتیوب و ڤیدیۆ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ckb" dir="rtl" style="background-color:#0B0D11;color:#F3F5F8;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>پەسار</title>
+    <meta name="description" content="ئەپی پەسار بۆ ژێرنووسی کوردی و باشترکردنی 4K بە زیرەکی دەستکرد — دروستکردنی خێرای ژێرنووس ٢ دەقە بە ٢ دەقە بۆ یوتیوب، فلیمە خۆڕاییەکان و ڤیدیۆ." />
+    <meta property="og:title" content="پەسار — ژێرنووسی کوردی" />
+    <meta property="og:description" content="ئەپی پەسار بۆ ژێرنووسی کوردی و باشترکردنی 4K بە زیرەکی دەستکرد — دروستکردنی خێرای ژێرنووس ٢ دەقە بە ٢ دەقە بۆ یوتیوب، فلیمە خۆڕاییەکان و ڤیدیۆ." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0D11" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="پەسار" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#0B0D11] text-[#F3F5F8] antialiased selection:bg-[#D99A26]/30 selection:text-white" style="margin:0;min-height:100vh;background-color:#0B0D11;color:#F3F5F8;">
+    <div id="root">
+      <div id="pasar-boot-splash" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0B0D11;color:#F3F5F8;font-family:system-ui,-apple-system,sans-serif;gap:14px;padding:24px;text-align:center;">
+        <img src="/pwa-192x192.png" alt="پەسار" width="72" height="72" style="border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,0.45);" />
+        <div style="font-size:20px;font-weight:800;letter-spacing:-0.01em;">پەسار</div>
+        <div id="pasar-boot-hint" style="font-size:13px;color:#9BA3B4;">ئامادەکردنی ستۆدیۆی ژێرنووسی کوردی...</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var shown = false;
+        function isSameOriginUrl(raw) {
+          if (!raw) return false;
+          try {
+            return new URL(raw, window.location.href).origin === window.location.origin;
+          } catch (_) {
+            return false;
+          }
+        }
+        function showBootRecovery() {
+          if (shown || window.__PASAR_MOUNTED__) return;
+          shown = true;
+          var hint = document.getElementById('pasar-boot-hint');
+          if (!hint) return;
+          hint.textContent = navigator.onLine
+            ? 'بارکردنی ئەپەکە کەمێک درێژەی کێشا.'
+            : 'ئینتەرنێت پچڕاوە و فایلی سەرەکی ئامادە نەبوو.';
+          var row = document.createElement('div');
+          row.style.cssText = 'margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;';
+          var reloadBtn = document.createElement('button');
+          reloadBtn.type = 'button';
+          reloadBtn.textContent = 'دووبارەکردنەوە';
+          reloadBtn.style.cssText = 'padding:9px 18px;border-radius:10px;border:none;background:#D99A26;color:#0B0D11;font-weight:700;cursor:pointer;font-size:13px;';
+          reloadBtn.onclick = function () { window.location.reload(); };
+          row.appendChild(reloadBtn);
+          if (navigator.onLine && 'caches' in window) {
+            var resetBtn = document.createElement('button');
+            resetBtn.type = 'button';
+            resetBtn.textContent = 'نوێکردنەوەی تەواو';
+            resetBtn.style.cssText = 'padding:9px 14px;border-radius:10px;border:1px solid #2A3140;background:#13161D;color:#E2E8F0;font-weight:600;cursor:pointer;font-size:12px;';
+            resetBtn.onclick = function () {
+              caches.keys().then(function (names) {
+                return Promise.all(names.map(function (n) { return caches.delete(n); }));
+              }).finally(function () { window.location.reload(); });
+            };
+            row.appendChild(resetBtn);
+          }
+          hint.appendChild(row);
+        }
+        window.addEventListener('error', function (ev) {
+          var target = ev && ev.target;
+          if (!target || window.__PASAR_MOUNTED__) return;
+          if (target.tagName === 'SCRIPT' && isSameOriginUrl(target.src)) {
+            showBootRecovery();
+          } else if (target.tagName === 'LINK' && target.rel === 'stylesheet' && isSameOriginUrl(target.href)) {
+            showBootRecovery();
+          }
+        }, true);
+        window.setTimeout(function () {
+          if (!window.__PASAR_MOUNTED__) {
+            showBootRecovery();
+          }
+        }, 18000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
