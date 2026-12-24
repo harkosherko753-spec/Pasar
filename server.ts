@@ -832,12 +832,21 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Jernus Studio server listening on http://0.0.0.0:${PORT}`);
-  });
+  if (!process.env.VERCEL) {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Jernus Studio server listening on http://0.0.0:${PORT}`);
+    });
+  }
+  return app;
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+export const appPromise = startServer();
+
+if (!process.env.VERCEL) {
+  appPromise.catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
+  
+  
