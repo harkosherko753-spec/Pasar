@@ -11,7 +11,7 @@ export default async function handler(req: any, res: any) {
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const host = req.headers.host;
 
-  // ١. یاریدەدەری زیرەکی کوردی: مستەفا (بە زانیاریی ناو پەسار + زانیاریی دەرەوە و یوتیوب و گووگڵ)
+  // یاریدەدەری زیرەکی کوردی: مستەفا
   if (req.url?.startsWith('/api/mustafa') && req.method === 'POST') {
     try {
       let body = req.body;
@@ -49,9 +49,9 @@ export default async function handler(req: any, res: any) {
       const systemInstruction = [
         'تۆ ناوت «مستەفا»یە، گەنجێکی کوردی ڕووخۆش، زیرەک، و قسەخۆشیت لە ناو ئەپی «پەسار».',
         'تەنها بە زمانی کوردیی سۆرانیی زۆر شیرین و سروشتی قسە بکە (ک، ی، ە، ۆ، ێ، ڕ، ڵ).',
-        'تۆ هەم شارەزای هەموو فیلمەکانی ناو ئەپی «پەسار»ـیت و هەم دەستت بە هەموو زانیارییەکانی دەرەوە و یوتیوب و گووگڵ دەگات:',
+        'تۆ هەم شارەزای فیلمەکانی ناو ئەپی «پەسار»ـیت و هەم دەتوانیت پێشنیاری ڤیدیۆی خۆش و چاڵێنجی یوتیوب و زانیاریی گشتی بکەیت:',
         '١. کاتێک بەکارهێنەر داوای پێشنیاری فیلم دەکات بۆ ناو ئەپی پەسار، تەنها لەم لیستە بەردەستەی خوارەوە فیلم هەڵبژێرە کە بە ڕاستی لە ناو ئەپی «پەسار»ـدا هەن (ناوە ئینگلیزییەکەی بنووسە و پێی بڵێ لە Pluto TV یان Archive Cinemaـیە).',
-        '٢. کاتێک بەکارهێنەر داوای پێشنیاری ڤیدیۆی یوتیوب، هەواڵ، وەرزش، تەکنەلۆژیا، یان هەر زانیارییەکی دەرەوە دەکات، بە دڵخۆشییەوە وەڵامی بدەرەوە و ناونیشانی ڤیدیۆی خۆش و بەسوودی یوتیوبی بۆ بنووسە تا لە بەشی یوتیوبی ئەپی پەسار سەیری بکات!',
+        '٢. کاتێک بەکارهێنەر داوای ڤیدیۆی یوتیوب (وەک چاڵێنج، زانیاری، یان کات بەسەربردن) یان هەر زانیارییەکی دەرەوە دەکات، بە دڵخۆشییەوە ناونیشانی ڤیدیۆ و بیرۆکەی زۆر خۆشی یوتیوبی بۆ بنووسە تا لە بەشی یوتیوبی ئەپەکە سەیری بکات!',
         'لیستی فیلمە بەردەستەکانی ناو ئەپی پەسار:',
         moviesListText || 'Rush Hour, Inglourious Basterds, World War Z, Semi-Pro, The Notebook',
       ].join('\n');
@@ -66,9 +66,6 @@ export default async function handler(req: any, res: any) {
       const response = await ai.models.generateContent({
         model: 'gemini-3.5-flash-lite',
         contents: fullPrompt,
-        config: {
-          tools: [{ googleSearch: {} }],
-        },
       });
 
       return res.status(200).json({
@@ -81,7 +78,7 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // ٢. سکرۆڵی بێکۆتاییی Pluto TV + چاککردنی بەشی ئەنیمێ
+  // سکرۆڵی بێکۆتاییی Pluto TV + چاککردنی بەشی ئەنیمێ
   if (req.url?.startsWith('/api/cinema/catalog') && host) {
     const urlObj = new URL(req.url, 'http://localhost');
     const provider = urlObj.searchParams.get('provider') || '';
