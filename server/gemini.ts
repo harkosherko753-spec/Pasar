@@ -645,7 +645,9 @@ export async function subtitleInlineAudioBuffer(params: {
     diarize
       ? 'Identify each speaking character or singer consistently by their real name in Kurdish (e.g., ئارام، نازەنین، بێژەر، گۆرانیبێژ) from the audio, or by a concise Kurdish role if unnamed (e.g., کچەکە، کوڕەکە، پیاوەکە). NEVER use "ق"، "ق.١"، "ق.٢"، or "Speaker 1".'
       : 'Leave "speaker" empty.',
-    'Do NOT skip sung verses, choruses, or quiet lines. Only skip purely instrumental parts with zero vocals or speech.',
+        'STRICT SILENCE & ANTI-HALLUCINATION RULE: If a segment contains ONLY silence, background music, sound effects, or a studio intro logo with NO clear human speech, return an empty array {"cues": []} or skip those seconds completely. NEVER invent, guess, or hallucinate dialogue when no one is speaking.',
+    'Align every start and end timestamp strictly to the exact second the human voice begins and ends.',
+
     contextText,
   ].join('\n');
 
