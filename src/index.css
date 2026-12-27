@@ -8,23 +8,88 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #0B0D11;
-    color: #F3F5F8;
+    background-color: #060812;
+    color: #F8FAFC;
     color-scheme: dark;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #0B0D11;
-    color: #F3F5F8;
+    background: radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.22), transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.20), transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.18), transparent 50%),
+                #060812;
+    background-size: 160% 160%;
+    animation: cinemaGlow 14s ease-in-out infinite alternate;
+    color: #F8FAFC;
     overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+      radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+    background-size: 60px 60px, 90px 90px;
+    background-position: 0 0, 30px 30px;
+    animation: cinemaParticles 25s linear infinite;
+    pointer-events: none;
+    z-index: 0;
   }
 
   code, pre, .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+}
+
+@keyframes cinemaGlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 20% 100%;
+  }
+}
+
+@keyframes cinemaParticles {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-120px);
+  }
+}
+
+/* گۆڕینی ڕەنگە زەرد/ئاڵتوونییە کۆنەکان بۆ ڕەنگی سینەماییی شین و مۆری درەوشاوە */
+.bg-amber-500, .bg-amber-400, .bg-yellow-500 {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%) !important;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.45) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.text-amber-400, .text-amber-500, .text-yellow-400 {
+  color: #38bdf8 !important;
+}
+
+.border-amber-500\/30, .border-amber-500\/20, .border-amber-400 {
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+/* شەفافکردنی کارتەکان تا پاشبنەما سینەماییە جووڵاوەکە لە پشتیانەوە دیار بێت */
+.bg-\[\#12151E\], .bg-\[\#161A26\], .bg-\[\#0D1017\], .bg-zinc-900, .bg-slate-900 {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
 }
 
 .tabular-nums {
@@ -57,10 +122,11 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272D38;
+  background: rgba(139, 92, 246, 0.4);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3A4252;
+  background: rgba(56, 189, 248, 0.7);
 }
+
