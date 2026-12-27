@@ -8,7 +8,7 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #050814;
+    background-color: #050714;
     color: #F8FAFC;
     color-scheme: dark;
   }
@@ -16,27 +16,33 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.35), transparent 45%),
-                radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.32), transparent 45%),
-                radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.25), transparent 50%),
-                #050814;
-    background-size: 180% 180%;
-    animation: cinemaGlow 10s ease-in-out infinite alternate;
+    background: 
+      radial-gradient(circle at 20% 25%, rgba(139, 92, 246, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.42) 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.35) 0%, transparent 50%),
+      radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.25) 0%, transparent 40%),
+      #050714 !important;
+    background-size: 200% 200% !important;
+    animation: cinemaLights 9s ease-in-out infinite alternate !important;
     color: #F8FAFC;
     overflow-x: hidden;
     position: relative;
   }
 
+  /* تیشک و ئەستێرەی جووڵاوی سینەمایی لە پشتەوە */
   body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
     background-image: 
-      radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px),
-      radial-gradient(rgba(56, 189, 248, 0.2) 1.5px, transparent 1.5px);
-    background-size: 55px 55px, 85px 85px;
-    background-position: 0 0, 25px 25px;
-    animation: cinemaParticles 18s linear infinite;
+      radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(56, 189, 248, 0.35) 2px, transparent 2px),
+      radial-gradient(rgba(232, 121, 249, 0.3) 1.5px, transparent 1.5px);
+    background-size: 70px 70px, 110px 110px, 90px 90px;
+    background-position: 0 0, 35px 35px, 15px 55px;
+    animation: cinemaStars 20s linear infinite;
     pointer-events: none;
     z-index: 0;
   }
@@ -47,39 +53,44 @@
   }
 }
 
-@keyframes cinemaGlow {
+@keyframes cinemaLights {
   0% { background-position: 0% 0%; }
   50% { background-position: 100% 50%; }
-  100% { background-position: 20% 100%; }
+  100% { background-position: 10% 100%; }
 }
 
-@keyframes cinemaParticles {
-  0% { transform: translateY(0px); }
-  100% { transform: translateY(-120px); }
+@keyframes cinemaStars {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-140px) rotate(3deg); }
 }
 
-/* گۆڕینی هەموو دوگمە و ڕەنگە ئاڵتوونییەکان (#D99A26) بۆ شین و مۆری درەوشاوە */
-[class*="bg-[#D99A26]"], [class*="bg-[#E7AA36]"] {
-  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #a855f7 100%) !important;
-  box-shadow: 0 4px 22px rgba(99, 102, 241, 0.5) !important;
+/* شەفافکردنی چینە ڕەشە سەرەکییەکان تا پاشبنەما سینەماییە ڕەنگاوڕەنگەکە دیار بێت */
+#root > div, main, header {
+  background-color: transparent !important;
+}
+
+/* سڕینەوەی تەواوەتیی هەموو ڕەنگە پرتەقاڵی و ئاڵتوونییەکان و گۆڕینیان بۆ شین و مۆری درەوشاوە */
+[style*="#D99A26"], [class*="bg-[#D99A26]"], [class*="bg-[#E7AA36]"], [class*="bg-amber"], [class*="bg-yellow"] {
+  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #d946ef 100%) !important;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.55) !important;
   color: #ffffff !important;
-  border-color: rgba(56, 189, 248, 0.6) !important;
+  border-color: rgba(56, 189, 248, 0.7) !important;
 }
 
-[class*="text-[#D99A26]"], [class*="text-[#F5C156]"] {
+[class*="text-[#D99A26]"], [class*="text-[#F5C156]"], [class*="text-amber"], [class*="text-yellow"] {
   color: #38bdf8 !important;
 }
 
-[class*="border-[#D99A26]"] {
+[class*="border-[#D99A26]"], [class*="border-amber"], [class*="border-yellow"] {
   border-color: rgba(56, 189, 248, 0.65) !important;
 }
 
-/* شەفافکردنی سندووق و کارتەکان تا جووڵەی سینەما لە پشتیانەوە دیار بێت */
-[class*="bg-[#0B0D11]"], [class*="bg-[#13161D]"], [class*="bg-[#0F1218]"], [class*="bg-[#181C25]"] {
-  background-color: rgba(11, 15, 28, 0.62) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border-color: rgba(99, 102, 241, 0.25) !important;
+/* کارتی شووشەییی شەفاف */
+[class*="bg-[#0B0D11]"], [class*="bg-[#13161D]"], [class*="bg-[#0F1218]"], [class*="bg-[#181C25]"], [class*="bg-[#12151E]"] {
+  background-color: rgba(10, 14, 28, 0.58) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
 }
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -98,5 +109,5 @@
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.5); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.8); }
+::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.6); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.9); }
