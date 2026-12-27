@@ -12,6 +12,8 @@ import { CueEditor } from './components/CueEditor';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { CinemaCatalogModal } from './components/CinemaCatalogModal';
+import { MustafaChatModal } from './components/MustafaChatModal';
+
 import { SavedVideosLibrary } from './components/SavedVideosLibrary';
 import { UploadStage } from './components/UploadStage';
 import { VideoStage } from './components/VideoStage';
@@ -139,6 +141,8 @@ export default function App() {
 
   // Library, Plex Catalog & Gallery export
   const [savedProjects, setSavedProjects] = useState<SavedProject[]>([]);
+    const [mustafaOpen, setMustafaOpen] = useState(false);
+
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [plexOpen, setPlexOpen] = useState(false);
   const [galleryExportId, setGalleryExportId] = useState<string | null>(null);
@@ -1882,6 +1886,19 @@ export default function App() {
           }}
           onStartCinemaMovie={handleStartCinemaMovie}
         />
+              <button
+        type="button"
+        onClick={() => setMustafaOpen(true)}
+        className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full border border-sky-300/60 bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 px-4 py-3 text-xs font-extrabold text-white shadow-xl shadow-indigo-500/40 transition hover:scale-105"
+      >
+        <span>🤖 مستەفا AI</span>
+      </button>
+
+      <MustafaChatModal
+        open={mustafaOpen}
+        onClose={() => setMustafaOpen(false)}
+      />
+
       </div>
     </ErrorBoundary>
   );
