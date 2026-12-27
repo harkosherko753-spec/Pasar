@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bot, Loader2, Send, Sparkles, Volume2, X } from 'lucide-react';
+import { Loader2, Send, Sparkles, Volume2, X } from 'lucide-react';
 import { apiFetchJson } from '../utils/api';
 
 interface MustafaChatModalProps {
@@ -12,11 +12,14 @@ interface ChatMsg {
   text: string;
 }
 
+const MUSTAFA_AVATAR =
+  'https://dicebear.com';
+
 export function MustafaChatModal({ open, onClose }: MustafaChatModalProps) {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: 'mustafa',
-      text: 'سڵاو هاوڕێ گیان! من «مستەفا»م، یاریدەدەری سینەمایی لە ئەپی پەسار. حەزت لە چ جۆرە فیلمێکە (ئەکشن، کۆمیدی، ترسناک، دراما) تا باشترین فیلمی ناو ئەپەکەت بۆ هەڵبژێرم؟ 🎬✨',
+      text: 'سڵاو هاوڕێ گیان! من «مستەفا»م 😊 یاریدەدەری تایبەتی تۆ لە ئەپی پەسار. چ فیلمێکی ناو پەسارت بۆ هەڵبژێرم یان دەتەوێت باسی کام ڤیدیۆی یوتیوب و زانیارییەی جیهان بکەین؟ 🎬✨',
     },
   ]);
   const [input, setInput] = useState('');
@@ -81,16 +84,18 @@ export function MustafaChatModal({ open, onClose }: MustafaChatModalProps) {
       <div className="flex h-[85vh] max-h-[680px] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-sky-400/35 bg-[#0A0E1C]/95 shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-purple-600/15 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-purple-600 text-white shadow-lg shadow-indigo-500/30">
-              <Bot className="h-5 w-5" />
-            </div>
+            <img
+              src={MUSTAFA_AVATAR}
+              alt="مستەفا"
+              className="h-11 w-11 rounded-full border-2 border-sky-400 bg-sky-100 object-cover shadow-lg shadow-sky-500/30"
+            />
             <div>
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-100">
                 <span>مستەفا AI</span>
                 <Sparkles className="h-3.5 w-3.5 text-sky-400" />
               </h2>
               <p className="text-[11px] text-sky-300">
-                پێشنیارکەری زیرەکی فیلمەکانی پەسار
+                هاوڕێی زیرەک، فیلم و زانیاریی جیهانی
               </p>
             </div>
           </div>
@@ -136,7 +141,7 @@ export function MustafaChatModal({ open, onClose }: MustafaChatModalProps) {
 
           {loading && (
             <div className="flex items-center justify-end gap-2 text-xs text-sky-400">
-              <span>مستەفا خەریکی هەڵبژاردنی باشترین فیلمە...</span>
+              <span>مستەفا خەریکی وەڵامدانەوەیە...</span>
               <Loader2 className="h-4 w-4 animate-spin" />
             </div>
           )}
@@ -146,8 +151,8 @@ export function MustafaChatModal({ open, onClose }: MustafaChatModalProps) {
         <div className="flex gap-1.5 overflow-x-auto border-t border-slate-800/60 bg-[#070A12] px-3 py-2">
           {[
             'باشترین فیلمی ئەکشنم پێ بڵێ',
+            'ڤیدیۆیەکی خۆشی یوتیوبم بۆ پێشنیار بکە',
             'فیلمێکی کۆمیدی خۆشم ئەوێ',
-            'فیلمێکی ترسناکم بۆ هەڵبژێرە',
           ].map((q) => (
             <button
               key={q}
