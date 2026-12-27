@@ -2,19 +2,8 @@ import { GoogleGenAI } from '@google/genai';
 import { appPromise } from '../server.js';
 
 const PLUTO_CATEGORIES = [
-  'all',
-  'action',
-  'drama',
-  'comedy',
-  'horror',
-  'sci-fi',
-  'thriller',
-  'romance',
-  'classics',
-  'documentary',
-  'animation',
-  'crime',
-  'family',
+  'all', 'action', 'drama', 'comedy', 'horror', 'sci-fi',
+  'thriller', 'romance', 'classics', 'documentary', 'animation', 'crime', 'family',
 ];
 
 export default async function handler(req: any, res: any) {
@@ -22,7 +11,7 @@ export default async function handler(req: any, res: any) {
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const host = req.headers.host;
 
-  // ١. یاریدەدەری زیرەکی کوردی: مستەفا
+  // ١. یاریدەدەری زیرەکی کوردی: مستەفا (بە زانیاریی ناو پەسار + زانیاریی دەرەوە و یوتیوب و گووگڵ)
   if (req.url?.startsWith('/api/mustafa') && req.method === 'POST') {
     try {
       let body = req.body;
@@ -58,10 +47,11 @@ export default async function handler(req: any, res: any) {
 
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
       const systemInstruction = [
-        'تۆ ناوت «مستەفا»یە، یاریدەدەری زیرەک و هاوڕێی سینەمایی لە ناو ئەپی «پەسار».',
+        'تۆ ناوت «مستەفا»یە، گەنجێکی کوردی ڕووخۆش، زیرەک، و قسەخۆشیت لە ناو ئەپی «پەسار».',
         'تەنها بە زمانی کوردیی سۆرانیی زۆر شیرین و سروشتی قسە بکە (ک، ی، ە، ۆ، ێ، ڕ، ڵ).',
-        'یاسای زێڕین: تەنها و تەنها لەم لیستەی خوارەوە فیلم پێشنیار بکە کە بە ڕاستی لە ناو ئەپی «پەسار»ـدا هەن. هەرگیز ناوی فیلمێک مەهێنە کە لەم لیستەدا نییە!',
-        'ناوە ئینگلیزییەکەی فیلمەکە بە تەواوی بنووسە و پێی بڵێ لە کام بەشە (Pluto TV یان Archive Cinema).',
+        'تۆ هەم شارەزای هەموو فیلمەکانی ناو ئەپی «پەسار»ـیت و هەم دەستت بە هەموو زانیارییەکانی دەرەوە و یوتیوب و گووگڵ دەگات:',
+        '١. کاتێک بەکارهێنەر داوای پێشنیاری فیلم دەکات بۆ ناو ئەپی پەسار، تەنها لەم لیستە بەردەستەی خوارەوە فیلم هەڵبژێرە کە بە ڕاستی لە ناو ئەپی «پەسار»ـدا هەن (ناوە ئینگلیزییەکەی بنووسە و پێی بڵێ لە Pluto TV یان Archive Cinemaـیە).',
+        '٢. کاتێک بەکارهێنەر داوای پێشنیاری ڤیدیۆی یوتیوب، هەواڵ، وەرزش، تەکنەلۆژیا، یان هەر زانیارییەکی دەرەوە دەکات، بە دڵخۆشییەوە وەڵامی بدەرەوە و ناونیشانی ڤیدیۆی خۆش و بەسوودی یوتیوبی بۆ بنووسە تا لە بەشی یوتیوبی ئەپی پەسار سەیری بکات!',
         'لیستی فیلمە بەردەستەکانی ناو ئەپی پەسار:',
         moviesListText || 'Rush Hour, Inglourious Basterds, World War Z, Semi-Pro, The Notebook',
       ].join('\n');
@@ -76,6 +66,9 @@ export default async function handler(req: any, res: any) {
       const response = await ai.models.generateContent({
         model: 'gemini-3.5-flash-lite',
         contents: fullPrompt,
+        config: {
+          tools: [{ googleSearch: {} }],
+        },
       });
 
       return res.status(200).json({
@@ -88,7 +81,7 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // ٢. سکرۆڵی بێکۆتاییی هەموو بەشەکانی Pluto TV + چاککردنی بەشی ئەنیمێ
+  // ٢. سکرۆڵی بێکۆتاییی Pluto TV + چاککردنی بەشی ئەنیمێ
   if (req.url?.startsWith('/api/cinema/catalog') && host) {
     const urlObj = new URL(req.url, 'http://localhost');
     const provider = urlObj.searchParams.get('provider') || '';
@@ -96,7 +89,6 @@ export default async function handler(req: any, res: any) {
     const q = urlObj.searchParams.get('q') || '';
     const page = Math.max(1, parseInt(urlObj.searchParams.get('page') || '1', 10));
 
-    // گۆڕینی AnimeHeaven بۆ ئەنیمێیە کاراکانی Pluto TV و Archive Cinema تا یەکسەر بکرێنەوە
     if (provider === 'animeheaven') {
       try {
         const searchQ = q || 'anime';
@@ -108,21 +100,11 @@ export default async function handler(req: any, res: any) {
             .then((r) => (r.ok ? r.json() : null))
             .catch(() => null),
         ]);
-        const merged = [
-          ...(plutoAnime?.items || []),
-          ...(archiveAnime?.items || []),
-        ];
-        if (page === 1) {
-          return res.status(200).json({
-            categories: [],
-            items: merged,
-          });
-        }
-        return res.status(200).json({ items: [] });
+        const merged = [...(plutoAnime?.items || []), ...(archiveAnime?.items || [])];
+        return res.status(200).json(page === 1 ? { categories: [], items: merged } : { items: [] });
       } catch {}
     }
 
-    // هێنانی هەموو فیلمە جیاوازەکانی Pluto TV لاپەڕە بە لاپەڕە (هەر لاپەڕەیەک بەشێکی نوێی Pluto TV دەهێنێت)
     if (provider === 'pluto' && !q) {
       const catIndex = page - 1;
       if (catIndex < PLUTO_CATEGORIES.length) {
@@ -136,11 +118,8 @@ export default async function handler(req: any, res: any) {
             const nextRes = await fetch(
               `${proto}://${host}/api/cinema/catalog?provider=pluto&category=${encodeURIComponent(targetCat)}&page=1`
             ).then((r) => (r.ok ? r.json() : null));
-
             if (nextRes && Array.isArray(nextRes.items)) {
-              return res.status(200).json({
-                items: nextRes.items,
-              });
+              return res.status(200).json({ items: nextRes.items });
             }
           } catch {}
         }
