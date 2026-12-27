@@ -12,9 +12,6 @@ interface ChatMsg {
   text: string;
 }
 
-const MUSTAFA_AVATAR =
-  'https://dicebear.com';
-
 export function MustafaChatModal({ open, onClose }: MustafaChatModalProps) {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
@@ -84,11 +81,27 @@ export function MustafaChatModal({ open, onClose }: MustafaChatModalProps) {
       <div className="flex h-[85vh] max-h-[680px] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-sky-400/35 bg-[#0A0E1C]/95 shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-purple-600/15 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <img
-              src={MUSTAFA_AVATAR}
-              alt="مستەفا"
-              className="h-11 w-11 rounded-full border-2 border-sky-400 bg-sky-100 object-cover shadow-lg shadow-sky-500/30"
-            />
+            <svg
+              viewBox="0 0 64 64"
+              className="h-11 w-11 rounded-full border-2 border-sky-400 bg-sky-200 p-0.5 shadow-lg shadow-sky-500/30"
+            >
+              <circle cx="32" cy="32" r="30" fill="#bae6fd" />
+              <path d="M14 58c2-11 10-16 18-16s16 5 18 16" fill="#2563eb" />
+              <circle cx="32" cy="27" r="13" fill="#fed7aa" />
+              <path
+                d="M19 24c0-9 6-14 13-14s13 5 13 14c-3-4-8-5-13-5s-10 1-13 5z"
+                fill="#1e293b"
+              />
+              <circle cx="27" cy="26" r="1.8" fill="#0f172a" />
+              <circle cx="37" cy="26" r="1.8" fill="#0f172a" />
+              <path
+                d="M27 32c2 3 8 3 10 0"
+                stroke="#0f172a"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                fill="none"
+              />
+            </svg>
             <div>
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-slate-100">
                 <span>مستەفا AI</span>
