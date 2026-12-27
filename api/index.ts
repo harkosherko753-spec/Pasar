@@ -5,27 +5,58 @@ export default async function handler(req: any, res: any) {
 
   if (req.url?.startsWith('/api/cinema/catalog')) {
     const urlObj = new URL(req.url, 'http://localhost');
-    const page = Math.max(1, parseInt(urlObj.searchParams.get('page') || '1', 10));
-    const provider = urlObj.searchParams.get('provider') || 'pluto';
+    const provider = urlObj.searchParams.get('provider') || '';
+    const category = urlObj.searchParams.get('category') || '';
     const q = urlObj.searchParams.get('q') || '';
+    const page = parseInt(urlObj.searchParams.get('page') || '1', 10);
 
-    const originalJson = res.json.bind(res);
-    res.json = (data: any) => {
-      if (data && Array.isArray(data.items) && page > 1 && !q) {
-        const offset = (page - 1) * 12;
-        if (data.items.length > 0) {
-          const rotated = [
-            ...data.items.slice(offset % data.items.length),
-            ...data.items.slice(0, offset % data.items.length),
-          ];
-          data.items = rotated.map((item: any, idx: number) => ({
-            ...item,
-            id: `${item.id}_p${page}_${idx}`,
-          }));
+    // کاتێک لە Pluto TV بەشی «هەموو» کراوەتەوە، هەموو بەشە جیاوازەکان پێکەوە دەهێنێت تا سەدان فیلمی جیاواز دەربکەون
+    if (provider === 'pluto' && (!category || category === 'all' || category === 'featured') && !q && page === 1) {
+      const cats = ['all', 'action', 'drama', 'comedy', 'horror', 'sci-fi', 'thriller', 'romance', 'classics', 'documentary'];
+      const proto = req.headers['x-forwarded-proto'] || 'https';
+      const host = req.headers.host;
+
+      if (host) {
+        try {
+          const results = await Promise.all(
+            cats.map((c) =>
+              fetch(`${proto}://${host}/api/cinema/catalog?provider=pluto&category=${c}`)
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null)
+            )
+          );
+
+          const merged: any[] = [];
+          const seen = new Set<string>();
+          let baseMeta: any = null;
+
+          for (const data of results) {
+            if (!data || !Array.isArray(data.items)) continue;
+            if (!baseMeta) baseMeta = data;
+            for (const item of data.items) {
+              if (item && item.id && !seen.has(item.id)) {
+                seen.add(item.id);
+                merged.push(item);
+              }
+            }
+          }
+
+          if (merged.length > 0 && baseMeta) {
+            return res.status(200).json({
+              ...baseMeta,
+              items: merged,
+            });
+          }
+        } catch {
+          // ئەگەر هەر کێشەیەک هەبوو دەگەڕێتەوە سەر دۆخی ئاسایی
         }
       }
-      return originalJson(data);
-    };
+    }
+
+    // ڕاگرتنی دووبارەبوونەوە لە لاپەڕەکانی تردا
+    if (page > 1 && !q) {
+      return res.status(200).json({ items: [] });
+    }
   }
 
   return app(req, res);
