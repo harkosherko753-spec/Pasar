@@ -1886,20 +1886,28 @@ export default function App() {
           }}
           onStartCinemaMovie={handleStartCinemaMovie}
         />
-              <button
+                    <button
         type="button"
         onClick={() => setMustafaOpen(true)}
-        className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full border border-sky-300/60 bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 px-4 py-3 text-xs font-extrabold text-white shadow-xl shadow-indigo-500/40 transition hover:scale-105"
+        className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full border border-sky-300/60 bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xl shadow-indigo-500/40 transition hover:scale-105"
       >
-        <span>🤖 مستەفا AI</span>
+        <svg viewBox="0 0 64 64" className="h-7 w-7 rounded-full border border-white/70 bg-sky-200 p-0.5 shadow-sm">
+          <circle cx="32" cy="32" r="30" fill="#bae6fd" />
+          <path d="M14 58c2-11 10-16 18-16s16 5 18 16" fill="#2563eb" />
+          <circle cx="32" cy="27" r="13" fill="#fed7aa" />
+          <path d="M19 24c0-9 6-14 13-14s13 5 13 14c-3-4-8-5-13-5s-10 1-13 5z" fill="#1e293b" />
+          <circle cx="27" cy="26" r="1.8" fill="#0f172a" />
+          <circle cx="37" cy="26" r="1.8" fill="#0f172a" />
+          <path d="M27 32c2 3 8 3 10 0" stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+        </svg>
+        <span>مستەفا AI</span>
       </button>
 
       <MustafaChatModal
         open={mustafaOpen}
         onClose={() => setMustafaOpen(false)}
       />
-
-      </div>
-    </ErrorBoundary>
+    </div>
+  </ErrorBoundary>
   );
 }
