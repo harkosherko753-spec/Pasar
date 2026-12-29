@@ -27,8 +27,8 @@ export interface YouTubeInfoResult {
   captionLang?: string;
 }
 
-const MODEL_PRIMARY = 'gemini-4-hydrogen';
-const MODEL_FAST = 'gemini-3.5-flash-lite';
+const MODEL_PRIMARY = 'gemini-2.5-flash';
+const MODEL_FAST = 'gemini-2.5-flash';
 const MODEL_LIVE = 'gemini-4-live';
 
 let aiClient: GoogleGenAI | null = null;
