@@ -64,7 +64,7 @@ export default async function handler(req: any, res: any) {
       const fullPrompt = `${systemInstruction}\n\n${chatHistoryText ? chatHistoryText + '\n' : ''}بەکارهێنەر: ${userMessage}\nمستەفا:`;
 
       const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash-lite',
+        model: 'gemini-2.5-flash',
         contents: fullPrompt,
       });
 
